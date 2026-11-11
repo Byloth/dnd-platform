@@ -11,7 +11,7 @@
      * half-elf's skills and language). Once a species with something after it is chosen, the list folds to it and
      * what follows takes the focus (doc 14).
      */
-    const { wizard, entities, helpLevel, recommended, entry } = useWizardContext();
+    const { wizard, entities, helpLevel, recommended, entry, entryDetail } = useWizardContext();
     const { t } = useI18n();
     const { pending, revision, change, confirm, cancel } = useResetConfirmation();
     const pickSpecies = (id: string): void =>
@@ -65,6 +65,7 @@
                     :recommended="recommended('species', entity.id)"
                     :help-level="helpLevel"
                     :entry="entry(entity.id)"
+                    :detail="entryDetail(entity.id, 'species')"
                     @select="pickSpecies" />
     </fieldset>
     <AppButton v-if="fold.folded.value || (fold.opened.value && choices?.species)"
@@ -94,6 +95,7 @@
                         :recommended="recommended('subspecies', entity.id)"
                         :help-level="helpLevel"
                         :entry="entry(entity.id)"
+                        :detail="entryDetail(entity.id, 'subspecies')"
                         @select="pickSubspecies" />
         </fieldset>
         <StepChoiceGroups step="species" />

@@ -31,7 +31,7 @@ export type {
 export { composeEntry, spellClassIds } from "./entry.js";
 export { diffTrees } from "./diff.js";
 export type { DiffOptions, SheetChange } from "./diff.js";
-export type { EntryOptions, EntrySection, EntryView } from "./entry.js";
+export type { EntryFact, EntryOptions, EntrySection, EntryView } from "./entry.js";
 export { CONDITION_KEYS, conditionWords, firstSentence } from "./explain.js";
 export type { WordingContext } from "./explain.js";
 export type { SheetMessages, Translate, TranslateParams } from "./messages/index.js";

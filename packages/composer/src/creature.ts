@@ -55,7 +55,11 @@ export interface CreatureData
         readonly speed?: Speed; }[];
 }
 
-export interface StatBlockLine { readonly label: string, readonly value: string }
+/**
+ * A labelled fact. `term` names what the label means, for an (i) beside it (docs/phase-1/14-wizard-steps-revision.md):
+ * a glossary key (`hit-dice`), an ability or a skill (`ability:con`, `skill:stealth`), or an entity id.
+ */
+export interface StatBlockLine { readonly label: string, readonly value: string, readonly term?: string }
 export interface StatBlockAbility { readonly ability: string;
     readonly label: string;
     readonly score: string;

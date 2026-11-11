@@ -15,7 +15,7 @@
      * the subclass once the class's level unlocks one, then what the class asks (skills, a fighting style,
      * expertise); the spells are the Spells step's (doc 14).
      */
-    const { wizard, entities, helpLevel, recommended, entry } = useWizardContext();
+    const { wizard, entities, helpLevel, recommended, entry, entryDetail } = useWizardContext();
     const { t, locale } = useI18n();
     const { pending, revision, change, confirm, cancel } = useResetConfirmation();
 
@@ -93,6 +93,7 @@
                     :recommended="recommended('class', entity.id)"
                     :help-level="helpLevel"
                     :entry="entry(entity.id)"
+                    :detail="entryDetail(entity.id, 'class')"
                     @select="pickClass">
             <span class="wizard-options__facts">
                 <span v-for="fact in facts(entity.id)"

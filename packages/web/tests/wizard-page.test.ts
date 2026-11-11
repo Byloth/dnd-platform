@@ -102,7 +102,8 @@ describe("the creation wizard", () =>
         const card = wrapper.find(".choice-card--checked");
         expect(card.text()).toContain("Monk");
         expect(card.text()).toContain("Recommended");
-        expect(card.text()).toContain("Monks fight with their hands and feet");
+        // The reason is the details panel's (doc 14, second round).
+        expect(wrapper.find(".wizard-page__detail").text()).toContain("Monks fight with their hands and feet");
         expect(card.text()).toContain("Primary abilities: Dexterity, Wisdom");
 
         await next(wrapper);
@@ -112,7 +113,7 @@ describe("the creation wizard", () =>
         expect(useRoute().query["step"]).toBe("background");
     });
 
-    it("shows a species' stats and its traits behind Details, and folds the list once chosen (doc 14)", async () =>
+    it("shows a species' stats on its card, the rest in the details panel, and folds the list once chosen", async () =>
     {
         await useWizardStore().start();
         useWizardStore().chooseArchetype(null);
@@ -124,15 +125,17 @@ describe("the creation wizard", () =>
         expect(dwarf().findAll(".choice-card__stat")
             .map((s) => s.text()))
             .toEqual(["+2 Constitution", "Darkvision 60 ft", "Speed 25 ft"]);
-        expect(dwarf().find(".choice-card__details summary")
-            .text()).toContain("Details");
+        // The rest is the details panel's once chosen, with an (i) beside each game word.
         expect(dwarf().find(".choice-card__details")
-            .text()).toContain("Dwarven Resilience");
-        expect(dwarf().find("label .choice-card__details")
             .exists()).toBe(false);
+        expect(wrapper.find(".wizard-page__detail").text()).toContain("Choose an option");
 
         await wrapper.find("input[value='srd51.species.dwarf']").setValue(true);
         await until(() => document.activeElement?.textContent?.trim() === "Subspecies");
+        const panel = wrapper.find(".wizard-page__detail");
+        expect(panel.find("h2").text()).toBe("Dwarf");
+        expect(panel.text()).toContain("Dwarven Resilience");
+        expect(byName(wrapper, "What is Darkvision 60 ft?")).toBeDefined();
         expect(wrapper.find("fieldset.wizard-options").findAll(".choice-card").length).toBe(1);
         expect(document.activeElement?.textContent?.trim()).toBe("Subspecies");
 
@@ -151,26 +154,59 @@ describe("the creation wizard", () =>
             .toBeGreaterThan(1);
     });
 
-    it("shows the reasons inline for a newcomer, behind Why? for a regular player, not for an expert", async () =>
+    it("shows the reason in the details panel, explains a game word behind its (i), the expert dense", async () =>
     {
         await useWizardStore().start();
         useWizardStore().chooseArchetype(MONK);
         const wrapper = await open("class");
-        const card = (): string => wrapper.find(".choice-card--checked").text();
-
-        expect(wrapper.find(".choice-card--checked .choice-card__more").exists()).toBe(false);
-        expect(card()).toContain("Monks fight");
-
-        usePreferencesStore().helpLevel = "regular";
         await settle();
-        expect(wrapper.find(".choice-card--checked .choice-card__more summary").text()).toBe("Why?");
-        expect(wrapper.find(".wizard-step__consequence").exists()).toBe(false);
+        const panel = () => wrapper.find(".wizard-page__detail");
+
+        expect(wrapper.find(".choice-card--checked").text()).not.toContain("Monks fight");
+        expect(panel().text()).toContain("Monks fight");
+        expect(panel().find("h2")
+            .text()).toBe("Monk");
+
+        byName(wrapper, "What is Hit Die?")!.click();
+        await settle();
+        const dialog = document.querySelector("dialog.sheet-dialog[open]");
+        expect(dialog?.querySelector("h2")?.textContent?.trim()).toBe("Hit Dice");
+        expect(dialog?.textContent).toContain("on a short rest");
 
         usePreferencesStore().helpLevel = "expert";
         await settle();
-        expect(card()).not.toContain("Monks fight");
-        expect(card()).not.toContain("Recommended");
+        expect(wrapper.find(".choice-card--checked").text()).not.toContain("Recommended");
         expect(wrapper.find(".wizard-step__purpose").exists()).toBe(false);
+    });
+
+    it("opens an option's details with Choose on a narrow screen, instead of choosing at once", async () =>
+    {
+        interface Viewport { setViewport: (size: { width: number, height: number }) => void }
+        const window_ = window as unknown as { happyDOM?: Viewport };
+        window_.happyDOM?.setViewport({ width: 400, height: 800 });
+        try
+        {
+            await useWizardStore().start();
+            useWizardStore().chooseArchetype(null);
+            const wrapper = await open("species");
+            await settle();
+            expect(wrapper.find(".wizard-page__detail").exists()).toBe(false);
+
+            const label = wrapper.findAll(".choice-card")
+                .find((c) => c.find(".choice-card__title").text() === "Dwarf")!
+                .find("label");
+            const tap = new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 });
+            (label.element as HTMLElement).dispatchEvent(tap);
+            await settle();
+            expect(useWizardStore().character?.choices.species).toBeUndefined();
+            const sheet = document.querySelector("dialog.sheet-dialog[open]");
+            expect(sheet?.querySelector("h2")?.textContent?.trim()).toBe("Dwarf");
+
+            byName(document.body, "Choose")!.click();
+            await settle();
+            expect(useWizardStore().character?.choices.species).toBe("srd51.species.dwarf");
+        }
+        finally { window_.happyDOM?.setViewport({ width: 1024, height: 768 }); }
     });
 
     it("moves to any step from its dot, and says which steps are done", async () =>
@@ -622,22 +658,21 @@ describe("the creation wizard", () =>
             expect(useWizardStore().steps).toContain("spells");
         });
 
-        it("links each spell to the compendium in a new tab, beside its card, not for an expert", async () =>
+        it("links a chosen spell to the compendium in a new tab, from the details panel", async () =>
         {
             const wrapper = await choices("evoker", "spells");
             const card = group(wrapper, "Wizard", "Cantrips").findAll(".choice-card")
                 .find((c) => c.find(".choice-card__title").text() === "Fire Bolt")!;
-            const link = card.find(".choice-card__compendium");
+            expect(card.find(".choice-card__compendium").exists()).toBe(false);
+            await card.find("input").setValue(true);
+            await settle();
 
+            const panel = wrapper.find(".wizard-page__detail");
+            expect(panel.find("h2").text()).toBe("Fire Bolt");
+            const link = panel.find(".compendium-link");
             expect(link.text()).toContain("Read in the compendium");
             expect(link.attributes("href")).toMatch(/\/compendium\/spells\/srd51\.spell\.fire-bolt$/);
             expect(link.attributes("target")).toBe("_blank");
-            expect(link.text()).toContain("(opens in a new tab)");
-            expect(card.find("label .choice-card__compendium").exists()).toBe(false);
-
-            usePreferencesStore().helpLevel = "expert";
-            await settle();
-            expect(wrapper.find(".choice-card__compendium").exists()).toBe(false);
         });
 
         it("marks the step done once every choice in it is answered", async () =>

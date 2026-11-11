@@ -3,6 +3,7 @@ import type { EntryView } from "@byloth/dnd-platform-composer";
 import type { Character, ChoiceView } from "@byloth/dnd-platform-engine";
 
 import { choiceStep } from "@/composables/choice-steps";
+import type { DetailSource } from "@/composables/detail";
 import { preferredUnits } from "@/composables/sheet";
 
 import type { StepId } from "@/stores/wizard";
@@ -40,7 +41,28 @@ export function useWizardContext()
         }) :
         undefined);
 
-    return { wizard, entities, helpLevel, recommended, entry };
+    /**
+     * What the details panel shows of a species, a class or a background (doc 14, second round): its entry, the
+     * reason when the archetype recommends it, the (i) of its kind.
+     */
+    const entryDetail = (id: string, kind: "species" | "subspecies" | "class" | "background"): DetailSource => ({
+        key: `${kind}:${id}`,
+        build: () =>
+        {
+            const shown = entry(id);
+            if (!shown) { return undefined; }
+            const why = recommended(kind, id)?.why;
+
+            return {
+                entry: shown,
+                subtitleTerm: kind,
+                ...(why ? { why: why } : {}),
+                ...(wizard.packageSet ? { packages: wizard.packageSet } : {})
+            };
+        }
+    });
+
+    return { wizard, entities, helpLevel, recommended, entry, entryDetail };
 }
 
 /** The choices the draft's sheet asks. */

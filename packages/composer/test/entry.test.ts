@@ -129,15 +129,26 @@ describe("composeEntry: items and conditions", () =>
     it("writes a species', a class' and a background's facts for the wizard's cards (doc 14)", () =>
     {
         const dwarf = composeEntry("srd51.species.dwarf", { packages: english })!;
-        expect(dwarf.facts).toEqual(["+2 Constitution", "Darkvision 60 ft", "Speed 25 ft"]);
+        expect(dwarf.facts).toEqual([
+            { text: "+2 Constitution", term: "ability:con" },
+            { text: "Darkvision 60 ft", term: "darkvision" },
+            { text: "Speed 25 ft", term: "speed" }
+        ]);
+        expect(dwarf.lines.find((l) => l.term === "darkvision")?.label).toBe("Senses");
         expect(composeEntry("srd51.species.dwarf.hill-dwarf", { packages: english })!.subtitle).toBe("Subspecies");
 
         const wizard = composeEntry("srd51.class.wizard", { packages: italian, language: "it" })!;
-        expect(wizard.facts).toEqual(["Dado Vita d6", "Lancia incantesimi"]);
-        expect(composeEntry("srd51.class.fighter", { packages: english })!.facts).toEqual(["Hit Die d10"]);
+        expect(wizard.facts?.map((f) => f.text)).toEqual(["Dado Vita d6", "Lancia incantesimi"]);
+        expect(composeEntry("srd51.class.fighter", { packages: english })!.facts)
+            .toEqual([{ text: "Hit Die d10", term: "hit-dice" }]);
 
         const acolyte = composeEntry("srd51.background.acolyte", { packages: english })!;
-        expect(acolyte.facts).toEqual(["Insight", "Religion", "2 languages of your choice", "Shelter of the Faithful"]);
+        expect(acolyte.facts).toEqual([
+            { text: "Insight", term: "skill:insight" },
+            { text: "Religion", term: "skill:religion" },
+            { text: "2 languages of your choice", term: "languages" },
+            { text: "Shelter of the Faithful", term: "srd51.feature.acolyte.shelter-of-the-faithful" }
+        ]);
     });
 
     it("returns nothing for another kind or an unknown id", () =>

@@ -388,6 +388,13 @@
       "change": "Change",
       "keep": "Keep this choice"
     },
+    "detail": {
+      "title": "Details",
+      "empty": "Choose an option to see everything about it here.",
+      "choose": "Choose",
+      "chosen": "Chosen",
+      "remove": "Remove"
+    },
     "empty": "The selected packages have nothing to choose from here.",
     "resume": {
       "heading": "You have a character in progress",
@@ -779,7 +786,7 @@
     "items": {
       "creation": {
         "name": "Guided character creation",
-        "text": "Step by step, only the steps you need: every option shows what it gives, like a game's stats, and nothing blocks you; the site can even roll your scores."
+        "text": "Step by step, only the steps you need: every option shows what it gives, like a game's stats, and every game word has an (i) that explains it; the site can even roll your scores."
       },
       "ideas": {
         "name": "Ideas to start from",
@@ -1010,5 +1017,262 @@
       "packages": "One folder per package you loaded, in the format of dnd-platform. Change its files and choose \"Synchronise now\" on the Packages page to load them; a package that does not pass the checks is left as it is and reported."
     },
     "notice": "The folder {name} is not connected in this visit."
+  },
+  "glossary": {
+    "terms": {
+      "ability-score": {
+        "title": "Ability score",
+        "text": "The six numbers that describe a character: Strength, Dexterity, Constitution, Intelligence, Wisdom and Charisma. Most go from 8 to 15 at level 1; 10 is an ordinary person."
+      },
+      "ability-modifier": {
+        "title": "Ability modifier",
+        "text": "The number each score adds to your rolls: (score − 10) ÷ 2, rounded down. A 14 gives +2, an 8 gives −1."
+      },
+      "ability-increase": {
+        "title": "Ability Score Increase",
+        "text": "A trait that raises one or more ability scores: +2 Constitution makes a 13 into a 15."
+      },
+      "proficiency": {
+        "title": "Proficiency",
+        "text": "Being trained in something (a skill, a saving throw, a weapon, armour, a tool): you add your proficiency bonus when you use it."
+      },
+      "proficiency-bonus": {
+        "title": "Proficiency bonus",
+        "text": "A bonus added to everything you are proficient in: +2 at level 1, growing to +6 at level 17."
+      },
+      "expertise": {
+        "title": "Expertise",
+        "text": "Twice the proficiency bonus on a skill or a tool: you are among the best at it."
+      },
+      "skill": {
+        "title": "Skill",
+        "text": "One of 18 things a character can be good at (Stealth, Perception, Persuasion…). Each is tied to an ability: you roll a d20 and add its modifier, and your proficiency bonus if you are trained in it."
+      },
+      "saving-throw": {
+        "title": "Saving throw",
+        "text": "A roll to resist something: a poison, a spell, a trap. d20 plus the ability's modifier; your class makes you proficient in two."
+      },
+      "armor-class": {
+        "title": "Armor Class",
+        "text": "How hard you are to hit: an attack must reach this number. Armour, a shield and Dexterity raise it."
+      },
+      "hit-points": {
+        "title": "Hit points",
+        "text": "Your health. At 0 you fall unconscious and start making death saving throws."
+      },
+      "hit-dice": {
+        "title": "Hit Dice",
+        "text": "The die of your class (d6 to d12): it sets your hit points at each level, and on a short rest you can roll it to heal."
+      },
+      "speed": {
+        "title": "Speed",
+        "text": "How far you can move on your turn: 30 feet (9 metres) is usual, 25 for the small and the stout."
+      },
+      "size": {
+        "title": "Size",
+        "text": "How big you are: most characters are Medium, halflings and gnomes are Small. It matters for weapons and for squeezing through gaps."
+      },
+      "darkvision": {
+        "title": "Darkvision",
+        "text": "You see in the dark within this range as if it were dim light, and in dim light as if it were bright; in the dark you see only in shades of grey."
+      },
+      "languages": {
+        "title": "Languages",
+        "text": "The languages you speak, read and write. Common is everyone's; the others open doors, books and conversations."
+      },
+      "tool-proficiency": {
+        "title": "Tools",
+        "text": "Tools you know how to use (thieves' tools, an herbalism kit, an instrument): you add your proficiency bonus when you use them."
+      },
+      "armor-proficiency": {
+        "title": "Armour",
+        "text": "The armour you can wear without penalties: light, medium, heavy, and shields."
+      },
+      "weapon-proficiency": {
+        "title": "Weapons",
+        "text": "The weapons you are trained with: you add your proficiency bonus to hit with them. Simple weapons are for everyone, martial ones for warriors."
+      },
+      "spellcasting": {
+        "title": "Spellcasting",
+        "text": "The class casts spells: it learns or prepares them, and casts them with its spell slots and its spellcasting ability."
+      },
+      "cantrip": {
+        "title": "Cantrip",
+        "text": "A spell you can cast as often as you like: it uses no spell slot."
+      },
+      "spell": {
+        "title": "Spell",
+        "text": "A magic effect with a level from 1st to 9th: casting it uses a spell slot of that level or higher."
+      },
+      "spell-slot": {
+        "title": "Spell slot",
+        "text": "The energy you spend to cast a spell: a few per level, all back after a long rest."
+      },
+      "concentration": {
+        "title": "Concentration",
+        "text": "Some spells last only while you concentrate: one at a time, and taking damage can break it."
+      },
+      "ritual": {
+        "title": "Ritual",
+        "text": "A spell that can be cast slowly, ten minutes longer, without using a spell slot."
+      },
+      "rest": {
+        "title": "Short and long rest",
+        "text": "A short rest is an hour of quiet: you can spend Hit Dice to heal. A long rest is a night's sleep: hit points, spell slots and most features come back."
+      },
+      "advantage": {
+        "title": "Advantage and disadvantage",
+        "text": "Roll two d20 and keep the higher (advantage) or the lower (disadvantage)."
+      },
+      "resistance": {
+        "title": "Resistance",
+        "text": "You take half damage of that type."
+      },
+      "feature": {
+        "title": "Feature",
+        "text": "Something your species, class or background lets you do: a trait, a power, a rule that applies only to you."
+      },
+      "species": {
+        "title": "Species",
+        "text": "Where your character comes from: their body, their senses, a few gifts (the books call it race)."
+      },
+      "subspecies": {
+        "title": "Subspecies",
+        "text": "A branch of a species, with gifts of its own: a hill dwarf, a high elf."
+      },
+      "class": {
+        "title": "Class",
+        "text": "What your character does: fighting, magic, cunning. It gives most of your features, now and at every level."
+      },
+      "subclass": {
+        "title": "Subclass",
+        "text": "The path your class takes: it adds its own features, from the level it is chosen at."
+      },
+      "background": {
+        "title": "Background",
+        "text": "What your character did before adventuring: it gives skills, languages or tools, some equipment and a feature."
+      },
+      "feat": {
+        "title": "Feat",
+        "text": "A special talent that gives an extra ability, usually taken instead of raising scores."
+      },
+      "fighting-style": {
+        "title": "Fighting Style",
+        "text": "A way of fighting you specialise in: Archery, Defense, Dueling… Each gives a small, steady bonus."
+      },
+      "equipment": {
+        "title": "Equipment",
+        "text": "What you start with: armour, weapons, a pack of tools for the road, some coins."
+      },
+      "primary-ability": {
+        "title": "Primary abilities",
+        "text": "The abilities the class relies on most: put your highest scores here."
+      }
+    },
+    "abilities": {
+      "str": {
+        "title": "Strength",
+        "text": "Physical power: hitting with melee weapons, climbing, lifting, Athletics."
+      },
+      "dex": {
+        "title": "Dexterity",
+        "text": "Agility and reflexes: Armor Class, bows and light weapons, Acrobatics, Stealth."
+      },
+      "con": {
+        "title": "Constitution",
+        "text": "Health and stamina: more hit points, and holding your concentration."
+      },
+      "int": {
+        "title": "Intelligence",
+        "text": "Memory and reasoning: a wizard's magic, Arcana, History, Investigation."
+      },
+      "wis": {
+        "title": "Wisdom",
+        "text": "Awareness and intuition: clerics' and druids' magic, Perception, Insight, Survival."
+      },
+      "cha": {
+        "title": "Charisma",
+        "text": "Force of personality: bards', sorcerers' and warlocks' magic, Persuasion, Deception."
+      }
+    },
+    "skills": {
+      "acrobatics": {
+        "title": "Acrobatics",
+        "text": "A Dexterity skill: keeping your balance, tumbling, staying on your feet."
+      },
+      "animal-handling": {
+        "title": "Animal Handling",
+        "text": "A Wisdom skill: calming, training and riding animals."
+      },
+      "arcana": {
+        "title": "Arcana",
+        "text": "A Intelligence skill: knowing magic, spells, magic items and other planes."
+      },
+      "athletics": {
+        "title": "Athletics",
+        "text": "A Strength skill: climbing, jumping, swimming, grappling."
+      },
+      "deception": {
+        "title": "Deception",
+        "text": "A Charisma skill: lying convincingly, bluffing, disguising your intentions."
+      },
+      "history": {
+        "title": "History",
+        "text": "A Intelligence skill: knowing the past: kingdoms, wars, legends."
+      },
+      "insight": {
+        "title": "Insight",
+        "text": "A Wisdom skill: telling when someone lies and what they really want."
+      },
+      "intimidation": {
+        "title": "Intimidation",
+        "text": "A Charisma skill: scaring someone into doing what you want."
+      },
+      "investigation": {
+        "title": "Investigation",
+        "text": "A Intelligence skill: searching for clues and working out what happened."
+      },
+      "medicine": {
+        "title": "Medicine",
+        "text": "A Wisdom skill: stabilising the dying and recognising illnesses."
+      },
+      "nature": {
+        "title": "Nature",
+        "text": "A Intelligence skill: knowing plants, animals, weather and terrain."
+      },
+      "perception": {
+        "title": "Perception",
+        "text": "A Wisdom skill: noticing things: a hidden door, an ambush, a sound."
+      },
+      "performance": {
+        "title": "Performance",
+        "text": "A Charisma skill: entertaining an audience: music, dance, acting."
+      },
+      "persuasion": {
+        "title": "Persuasion",
+        "text": "A Charisma skill: convincing someone with tact and good reasons."
+      },
+      "religion": {
+        "title": "Religion",
+        "text": "A Intelligence skill: knowing gods, rites, holy symbols and the undead."
+      },
+      "sleight-of-hand": {
+        "title": "Sleight of Hand",
+        "text": "A Dexterity skill: picking pockets, palming objects, tricks of the hand."
+      },
+      "stealth": {
+        "title": "Stealth",
+        "text": "A Dexterity skill: hiding and moving without being seen or heard."
+      },
+      "survival": {
+        "title": "Survival",
+        "text": "A Wisdom skill: following tracks, hunting, finding the way, foreseeing the weather."
+      }
+    },
+    "dialog": {
+      "what": "What is {name}?",
+      "close": "Close",
+      "readMore": "Read in the compendium"
+    }
   }
 }

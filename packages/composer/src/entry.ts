@@ -12,6 +12,8 @@ import type { DisplayOptions, Text, Value } from "./display.js";
 import type { StatBlockLine } from "./creature.js";
 
 export interface EntrySection { readonly title: string, readonly text: string }
+/** A short fact, for a chip; `term` as a line's (`StatBlockLine.term`). */
+export interface EntryFact { readonly text: string, readonly term?: string }
 export interface EntryView
 {
     readonly kind: "spell" | "item" | "condition" | "species" | "class" | "background" | "archetype";
@@ -30,7 +32,7 @@ export interface EntryView
      * A species', class' or background's few key facts, short enough for a chip on the wizard's cards ("+2
      * Constitution", "Darkvision 60 ft", "Hit die d10"); docs/phase-1/14-wizard-steps-revision.md.
      */
-    readonly facts?: readonly string[];
+    readonly facts?: readonly EntryFact[];
 }
 export type EntryOptions = DisplayOptions;
 
@@ -111,7 +113,13 @@ interface EffectData
     readonly op?: string;
     readonly value?: unknown;
 }
-interface FeatureData { readonly name?: Text, readonly text?: Text, readonly effects?: readonly EffectData[] }
+interface FeatureData
+{
+    readonly id?: string;
+    readonly name?: Text;
+    readonly text?: Text;
+    readonly effects?: readonly EffectData[];
+}
 interface SpeciesData
 {
     readonly name: Text;
@@ -462,15 +470,23 @@ class EntryComposer extends DisplayComposer
     }
 
     /** "+2 Constitution": every flat ability increase among the features' effects. */
-    private abilityIncreases(features: readonly FeatureData[]): string[]
+    private abilityIncreases(features: readonly FeatureData[]): EntryFact[]
     {
         return features.flatMap((f) => f.effects ?? [])
             .filter((e) => (e.kind === "modify") && (e.op === "add") && (typeof e.value === "number") &&
                 e.target?.startsWith("ability.") && ABILITIES.has(e.target.slice("ability.".length)))
-            .map((e) => this.t("entry.option.ability", {
-                value: `${(e.value as number) >= 0 ? "+" : "−"}${Math.abs(e.value as number)}`,
-                ability: this.t(`abilities.${e.target!.slice("ability.".length)}`)
-            }));
+            .map((e) =>
+            {
+                const ability = e.target!.slice("ability.".length);
+
+                return {
+                    text: this.t("entry.option.ability", {
+                        value: `${(e.value as number) >= 0 ? "+" : "−"}${Math.abs(e.value as number)}`,
+                        ability: this.t(`abilities.${ability}`)
+                    }),
+                    term: `ability:${ability}`
+                };
+            });
     }
 
     private darkvision(features: readonly FeatureData[]): number | undefined
@@ -532,9 +548,26 @@ class EntryComposer extends DisplayComposer
         });
     }
 
+    /** What each label of a species', a class' or a background's lines means, for its (i). */
+    private static readonly TERMS: Readonly<Record<string, string>> = {
+        size: "size",
+        speed: "speed",
+        senses: "darkvision",
+        languages: "languages",
+        hitDie: "hit-dice",
+        primary: "primary-ability",
+        saves: "saving-throw",
+        armor: "armor-proficiency",
+        weapons: "weapon-proficiency",
+        tools: "tool-proficiency",
+        skills: "skill",
+        equipment: "equipment"
+    };
+
     private line(lines: StatBlockLine[], key: string, value: string | undefined): void
     {
-        if (value) { lines.push({ label: this.t(`entry.labels.${key}`), value: value }); }
+        const term = EntryComposer.TERMS[key];
+        if (value) { lines.push({ label: this.t(`entry.labels.${key}`), value: value, ...(term ? { term } : {}) }); }
     }
 
     public species(d: SpeciesData, subspecies: boolean): EntryView
@@ -549,10 +582,14 @@ class EntryComposer extends DisplayComposer
             this.t("entry.option.darkvision", { range: this.feet(darkvision) }) :
             undefined);
         this.line(lines, "languages", this.languages(d.languages));
-        const facts = [
+        const facts: EntryFact[] = [
             ...this.abilityIncreases(features),
-            ...(darkvision !== undefined ? [this.t("entry.option.darkvision", { range: this.feet(darkvision) })] : []),
-            ...(walk !== undefined ? [this.t("entry.option.speed", { speed: this.feet(walk) })] : [])
+            ...(darkvision !== undefined ?
+                [{ text: this.t("entry.option.darkvision", { range: this.feet(darkvision) }), term: "darkvision" }] :
+                []),
+            ...(walk !== undefined ?
+                [{ text: this.t("entry.option.speed", { speed: this.feet(walk) }), term: "speed" }] :
+                [])
         ];
 
         return {
@@ -586,9 +623,9 @@ class EntryComposer extends DisplayComposer
         this.line(lines, "weapons", this.proficiencies("weapons", p.weapons));
         this.line(lines, "tools", this.proficiencies("tools", p.tools));
         this.line(lines, "skills", this.proficiencies("skills", p.skills));
-        const facts = [
-            this.t("entry.option.hitDie", { die: `d${d.hitDie}` }),
-            ...(this.casts(d) ? [this.t("entry.option.casts")] : [])
+        const facts: EntryFact[] = [
+            { text: this.t("entry.option.hitDie", { die: `d${d.hitDie}` }), term: "hit-dice" },
+            ...(this.casts(d) ? [{ text: this.t("entry.option.casts"), term: "spellcasting" }] : [])
         ];
 
         return {
@@ -612,10 +649,13 @@ class EntryComposer extends DisplayComposer
         this.line(lines, "languages", this.languages(d.languages));
         this.line(lines, "equipment", this.text(d.equipment?.text));
         const skills = Array.isArray(p.skills) ? (p.skills as readonly string[]) : [];
-        const facts = [
-            ...skills.map((id) => this.proficiencyName("skills", id)),
-            ...(d.languages?.choose ? [this.t("entry.option.anyLanguages", { count: d.languages.choose })] : []),
-            ...features.map((f) => this.text(f.name)).filter(Boolean)
+        const facts: EntryFact[] = [
+            ...skills.map((id) => ({ text: this.proficiencyName("skills", id), term: `skill:${id}` })),
+            ...(d.languages?.choose ?
+                [{ text: this.t("entry.option.anyLanguages", { count: d.languages.choose }), term: "languages" }] :
+                []),
+            ...features.filter((f) => this.text(f.name))
+                .map((f) => ({ text: this.text(f.name), ...(f.id ? { term: f.id } : {}) }))
         ];
 
         return {

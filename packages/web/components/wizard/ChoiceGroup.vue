@@ -5,6 +5,9 @@
     import ChoiceCard from "@/components/wizard/ChoiceCard.vue";
     import FontAwesome from "@/components/ui/FontAwesome.vue";
     import type { ChoiceKind, ChoiceOption } from "@/composables/choice-options";
+    import type { DetailContent, DetailSource } from "@/composables/detail";
+    import { composeEntry } from "@byloth/dnd-platform-composer";
+    import { preferredUnits } from "@/composables/sheet";
 
     /**
      * One choice the sheet asks (step 6): its heading ("Acolyte · Languages", "choose 2, 1 chosen"), for a
@@ -80,6 +83,58 @@
     };
 
     const name = computed(() => `choice-${props.choice.key.replace(/[^a-z0-9]+/gi, "-")}`);
+
+    // The details panel (doc 14, second round): a spell's entry, a skill's or an ability's meaning, an option's text.
+    const { wizard } = useWizardContext();
+    const { locale, te } = useI18n();
+    const translate = useSheetTranslate();
+    const SUBTITLE_TERM: Partial<Record<ChoiceKind, string>> = {
+        cantrip: "cantrip",
+        spell: "spell",
+        skill: "skill",
+        expertise: "expertise",
+        language: "languages",
+        tool: "tool-proficiency",
+        subclass: "subclass",
+        feat: "feat",
+        ability: "ability-score"
+    };
+    const detailOf = (option: ChoiceOption): DetailSource => ({
+        key: `${props.choice.key}:${option.id}`,
+        build: (): DetailContent | undefined =>
+        {
+            const set = wizard.packageSet;
+            const term = props.choice.of === "fighting-style" ? "fighting-style" : SUBTITLE_TERM[props.kind];
+            const composed = set && set.entities.has(option.id as never) ?
+                composeEntry(option.id, {
+                    packages: set,
+                    language: locale.value,
+                    translate: translate,
+                    units: preferredUnits(locale.value)
+                }) :
+                undefined;
+            const meaning = props.kind === "skill" || props.kind === "expertise" ?
+                `glossary.skills.${option.id}.text` :
+                (props.kind === "ability" ? `glossary.abilities.${option.id}.text` : "");
+            const entry = composed ?? {
+                kind: "class" as const,
+                name: option.name,
+                subtitle: props.title,
+                lines: [],
+                text: meaning && te(meaning) ? t(meaning) : option.summary,
+                sections: [],
+                facts: option.facts.map((f) => ({ text: f }))
+            };
+            const spell = composed?.kind === "spell";
+
+            return {
+                entry: entry,
+                ...(term ? { subtitleTerm: term } : {}),
+                ...(spell ? { compendium: { kind: "spells" as const, id: option.id } } : {}),
+                ...(set ? { packages: set } : {})
+            };
+        }
+    });
 </script>
 
 <template>
@@ -141,6 +196,7 @@
                         :disabled="!single && full && !chosen.has(option.id)"
                         :help-level="helpLevel"
                         :compendium="(kind === 'spell') || (kind === 'cantrip') ? 'spells' : undefined"
+                        :detail="detailOf(option)"
                         @select="select">
                 <span v-if="option.facts.length" class="wizard-options__facts">
                     <span v-for="fact in option.facts"

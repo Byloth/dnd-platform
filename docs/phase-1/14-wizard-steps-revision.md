@@ -184,6 +184,15 @@ The cards of the first round carried too much (the stats, "Details", the reason,
 2. The panel and the layout: the dots only, two columns on a wide screen, the slimmer cards, what is looked at.
 3. The phone's sheet with "Choose"; the choices' groups (spells, options) in the panel; tests and the accessibility checks.
 
+
+### As built (2026-11-11): M1.W2
+
+- **Terms.** The glossary (`glossary.terms`, `glossary.abilities`, `glossary.skills` in the interface catalogues, English and Italian): 37 game words, the six abilities and the 18 skills, each one or two sentences with the official names. `components/ui/TermInfo.vue` (the (i), a button named "What is …?", never inside a label) and `components/ui/TermDialog.vue` (one per wizard page, on `composables/term-info.ts`): an ability or a skill by the sheet's name and the glossary's words, an entity by its composed entry (with the compendium's link for a spell, an item or a condition) or its text (a feature), else the glossary.
+- **The composer**: `StatBlockLine.term` and `EntryView.facts` as `EntryFact` (`text`, `term`): the lines of a species, a class or a background name their glossary key, an ability increase `ability:<id>`, a background's skills `skill:<id>`, its feature its id.
+- **The panel.** `composables/detail.ts` (what is shown, what is inspected), `components/wizard/DetailPanel.vue` (kind with its (i), name, the recommendation and its reason, `EntryDetails.vue`, the compendium's link), `components/ui/SheetDialog.vue` (the native dialog shared by the (i) and the phone's sheet, as "Explain this number" is). A card with a `detail` shows itself in the panel once chosen (or when the step opens on it); the panel follows the selection, not the pointer, which would change it on the way to the panel. Species, subspecies, classes, backgrounds, ideas (pitch, the reasons of the build as labelled lines, the path), and every choice's option (a spell's entry, a skill's or an ability's meaning, an option's text).
+- **The layout.** Below the expert level the wizard shows the dots only; on a wide screen (992 px) the steps with options are two columns, the panel sticky on the right; elsewhere one column. Below 992 px a tap on a card opens its details in the sheet, with "Choose" ("Chosen", "Remove" for a checked option of a multiple choice); the keyboard still chooses at once. The cards keep the name, one line, three stats and the badge; the reason and the compendium's link left them. The expert's single page has no panel.
+- **Tests**: `wizard-page.test.ts` (the panel after a choice, the (i)'s dialog, the narrow screen's sheet and "Choose", a spell's link from the panel); `accessibility.test.ts` (the panel and the (i)'s dialog, both languages).
+
 ## Tasks
 
 1. **Step 0, the recommended deal, the personality accordions** (M1.Wa): the conditional steps' mechanism, its fallback, and the three fixes; tests.

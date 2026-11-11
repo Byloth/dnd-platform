@@ -388,6 +388,13 @@
       "change": "Cambia",
       "keep": "Tieni questa scelta"
     },
+    "detail": {
+      "title": "Dettagli",
+      "empty": "Scegli un'opzione per vedere qui tutto quello che la riguarda.",
+      "choose": "Scegli",
+      "chosen": "Scelto",
+      "remove": "Togli"
+    },
     "empty": "I pacchetti scelti non hanno niente da scegliere qui.",
     "resume": {
       "heading": "Hai un personaggio in corso",
@@ -779,7 +786,7 @@
     "items": {
       "creation": {
         "name": "Creazione guidata del personaggio",
-        "text": "Passo per passo, solo i passi che ti servono: ogni opzione mostra cosa ti dà, come le statistiche di un gioco, e nulla ti blocca; il sito può anche tirare i punteggi per te."
+        "text": "Passo per passo, solo i passi che ti servono: ogni opzione mostra cosa ti dà, come le statistiche di un gioco, e ogni termine di gioco ha una (i) che lo spiega; il sito può anche tirare i punteggi per te."
       },
       "ideas": {
         "name": "Idee da cui partire",
@@ -1010,5 +1017,262 @@
       "packages": "Una cartella per ogni pacchetto che hai caricato, nel formato di dnd-platform. Modificane i file e scegli \"Sincronizza ora\" nella pagina Pacchetti per caricarli; un pacchetto che non supera i controlli resta com'è e viene segnalato."
     },
     "notice": "La cartella {name} non è collegata in questa visita."
+  },
+  "glossary": {
+    "terms": {
+      "ability-score": {
+        "title": "Punteggio di caratteristica",
+        "text": "I sei numeri che descrivono un personaggio: Forza, Destrezza, Costituzione, Intelligenza, Saggezza e Carisma. Al 1° livello vanno di solito da 8 a 15; 10 è una persona comune."
+      },
+      "ability-modifier": {
+        "title": "Modificatore di caratteristica",
+        "text": "Il numero che ogni punteggio aggiunge ai tuoi tiri: (punteggio − 10) ÷ 2, arrotondato per difetto. Un 14 dà +2, un 8 dà −1."
+      },
+      "ability-increase": {
+        "title": "Incremento dei Punteggi di Caratteristica",
+        "text": "Un tratto che aumenta uno o più punteggi di caratteristica: +2 Costituzione trasforma un 13 in un 15."
+      },
+      "proficiency": {
+        "title": "Competenza",
+        "text": "Essere addestrati in qualcosa (un'abilità, un tiro salvezza, un'arma, un'armatura, uno strumento): quando la usi aggiungi il tuo bonus di competenza."
+      },
+      "proficiency-bonus": {
+        "title": "Bonus di competenza",
+        "text": "Un bonus che si aggiunge a tutto ciò in cui hai competenza: +2 al 1° livello, fino a +6 al 17°."
+      },
+      "expertise": {
+        "title": "Maestria",
+        "text": "Il doppio del bonus di competenza su un'abilità o uno strumento: sei tra i migliori in quella cosa."
+      },
+      "skill": {
+        "title": "Abilità",
+        "text": "Una delle 18 cose in cui un personaggio può essere bravo (Furtività, Percezione, Persuasione…). Ognuna è legata a una caratteristica: tiri un d20 e aggiungi il suo modificatore, più il bonus di competenza se sei addestrato."
+      },
+      "saving-throw": {
+        "title": "Tiro salvezza",
+        "text": "Un tiro per resistere a qualcosa: un veleno, un incantesimo, una trappola. d20 più il modificatore della caratteristica; la tua classe ti dà competenza in due."
+      },
+      "armor-class": {
+        "title": "Classe Armatura",
+        "text": "Quanto sei difficile da colpire: un attacco deve raggiungere questo numero. Armatura, scudo e Destrezza la alzano."
+      },
+      "hit-points": {
+        "title": "Punti ferita",
+        "text": "La tua salute. A 0 cadi privo di sensi e inizi a fare tiri salvezza contro la morte."
+      },
+      "hit-dice": {
+        "title": "Dadi Vita",
+        "text": "Il dado della tua classe (da d6 a d12): stabilisce i tuoi punti ferita a ogni livello, e durante un riposo breve puoi tirarlo per curarti."
+      },
+      "speed": {
+        "title": "Velocità",
+        "text": "Quanto puoi muoverti nel tuo turno: 9 metri (30 piedi) è il normale, 7,5 per i piccoli e i tozzi."
+      },
+      "size": {
+        "title": "Taglia",
+        "text": "Quanto sei grande: la maggior parte dei personaggi è Media, halfling e gnomi sono Piccoli. Conta per le armi e per passare negli spazi stretti."
+      },
+      "darkvision": {
+        "title": "Scurovisione",
+        "text": "Entro questa distanza vedi nell'oscurità come in luce fioca, e in luce fioca come in luce intensa; al buio vedi solo in sfumature di grigio."
+      },
+      "languages": {
+        "title": "Linguaggi",
+        "text": "Le lingue che parli, leggi e scrivi. Il Comune è di tutti; le altre aprono porte, libri e conversazioni."
+      },
+      "tool-proficiency": {
+        "title": "Strumenti",
+        "text": "Strumenti che sai usare (arnesi da scasso, una borsa da erborista, uno strumento musicale): quando li usi aggiungi il bonus di competenza."
+      },
+      "armor-proficiency": {
+        "title": "Armature",
+        "text": "Le armature che puoi indossare senza penalità: leggere, medie, pesanti, e gli scudi."
+      },
+      "weapon-proficiency": {
+        "title": "Armi",
+        "text": "Le armi con cui sei addestrato: aggiungi il bonus di competenza per colpire. Le armi semplici sono per tutti, quelle da guerra per i combattenti."
+      },
+      "spellcasting": {
+        "title": "Incantesimi",
+        "text": "La classe lancia incantesimi: li impara o li prepara, e li lancia con i suoi slot incantesimo e la sua caratteristica da incantatore."
+      },
+      "cantrip": {
+        "title": "Trucchetto",
+        "text": "Un incantesimo che puoi lanciare quante volte vuoi: non usa slot incantesimo."
+      },
+      "spell": {
+        "title": "Incantesimo",
+        "text": "Un effetto magico con un livello dal 1° al 9°: lanciarlo usa uno slot incantesimo di quel livello o superiore."
+      },
+      "spell-slot": {
+        "title": "Slot incantesimo",
+        "text": "L'energia che spendi per lanciare un incantesimo: pochi per livello, tutti di nuovo disponibili dopo un riposo lungo."
+      },
+      "concentration": {
+        "title": "Concentrazione",
+        "text": "Alcuni incantesimi durano solo finché ti concentri: uno alla volta, e subire danni può spezzarla."
+      },
+      "ritual": {
+        "title": "Rituale",
+        "text": "Un incantesimo che si può lanciare lentamente, dieci minuti in più, senza usare uno slot incantesimo."
+      },
+      "rest": {
+        "title": "Riposo breve e lungo",
+        "text": "Un riposo breve è un'ora di calma: puoi spendere Dadi Vita per curarti. Un riposo lungo è una notte di sonno: tornano punti ferita, slot incantesimo e quasi tutti i privilegi."
+      },
+      "advantage": {
+        "title": "Vantaggio e svantaggio",
+        "text": "Tiri due d20 e tieni il più alto (vantaggio) o il più basso (svantaggio)."
+      },
+      "resistance": {
+        "title": "Resistenza",
+        "text": "Subisci metà dei danni di quel tipo."
+      },
+      "feature": {
+        "title": "Privilegio",
+        "text": "Qualcosa che la tua specie, la tua classe o il tuo background ti permette di fare: un tratto, un potere, una regola che vale solo per te."
+      },
+      "species": {
+        "title": "Specie",
+        "text": "Da dove viene il tuo personaggio: il corpo, i sensi, qualche dono (i manuali la chiamano razza)."
+      },
+      "subspecies": {
+        "title": "Sottospecie",
+        "text": "Un ramo di una specie, con doni propri: un nano delle colline, un alto elfo."
+      },
+      "class": {
+        "title": "Classe",
+        "text": "Cosa fa il tuo personaggio: combatte, usa la magia, l'astuzia. Ti dà la maggior parte dei privilegi, ora e a ogni livello."
+      },
+      "subclass": {
+        "title": "Sottoclasse",
+        "text": "La strada che prende la tua classe: aggiunge privilegi suoi, dal livello in cui si sceglie."
+      },
+      "background": {
+        "title": "Background",
+        "text": "Cosa faceva il tuo personaggio prima di diventare un avventuriero: dà abilità, linguaggi o strumenti, dell'equipaggiamento e un privilegio."
+      },
+      "feat": {
+        "title": "Talento",
+        "text": "Un talento speciale che dà una capacità in più, di solito preso al posto di aumentare i punteggi."
+      },
+      "fighting-style": {
+        "title": "Stile di Combattimento",
+        "text": "Un modo di combattere in cui ti specializzi: Tiro, Difesa, Duellare… Ognuno dà un piccolo bonus costante."
+      },
+      "equipment": {
+        "title": "Equipaggiamento",
+        "text": "Ciò con cui parti: armatura, armi, una dotazione per il viaggio, qualche moneta."
+      },
+      "primary-ability": {
+        "title": "Caratteristiche primarie",
+        "text": "Le caratteristiche su cui la classe conta di più: metti qui i punteggi più alti."
+      }
+    },
+    "abilities": {
+      "str": {
+        "title": "Forza",
+        "text": "La potenza fisica: colpire con le armi da mischia, arrampicarsi, sollevare, Atletica."
+      },
+      "dex": {
+        "title": "Destrezza",
+        "text": "Agilità e riflessi: Classe Armatura, archi e armi leggere, Acrobazia, Furtività."
+      },
+      "con": {
+        "title": "Costituzione",
+        "text": "Salute e resistenza: più punti ferita, e mantenere la concentrazione."
+      },
+      "int": {
+        "title": "Intelligenza",
+        "text": "Memoria e ragionamento: la magia del mago, Arcano, Storia, Indagare."
+      },
+      "wis": {
+        "title": "Saggezza",
+        "text": "Consapevolezza e intuito: la magia di chierici e druidi, Percezione, Intuizione, Sopravvivenza."
+      },
+      "cha": {
+        "title": "Carisma",
+        "text": "La forza della personalità: la magia di bardi, stregoni e warlock, Persuasione, Inganno."
+      }
+    },
+    "skills": {
+      "acrobatics": {
+        "title": "Acrobazia",
+        "text": "Un'abilità di Destrezza: mantenere l'equilibrio, fare capriole, restare in piedi."
+      },
+      "animal-handling": {
+        "title": "Addestrare Animali",
+        "text": "Un'abilità di Saggezza: calmare, addestrare e cavalcare gli animali."
+      },
+      "arcana": {
+        "title": "Arcano",
+        "text": "Un'abilità di Intelligenza: conoscere la magia, gli incantesimi, gli oggetti magici e gli altri piani."
+      },
+      "athletics": {
+        "title": "Atletica",
+        "text": "Un'abilità di Forza: arrampicarsi, saltare, nuotare, lottare."
+      },
+      "deception": {
+        "title": "Inganno",
+        "text": "Un'abilità di Carisma: mentire in modo convincente, bluffare, nascondere le intenzioni."
+      },
+      "history": {
+        "title": "Storia",
+        "text": "Un'abilità di Intelligenza: conoscere il passato: regni, guerre, leggende."
+      },
+      "insight": {
+        "title": "Intuizione",
+        "text": "Un'abilità di Saggezza: capire quando qualcuno mente e cosa vuole davvero."
+      },
+      "intimidation": {
+        "title": "Intimidire",
+        "text": "Un'abilità di Carisma: spaventare qualcuno perché faccia ciò che vuoi."
+      },
+      "investigation": {
+        "title": "Indagare",
+        "text": "Un'abilità di Intelligenza: cercare indizi e capire cosa è successo."
+      },
+      "medicine": {
+        "title": "Medicina",
+        "text": "Un'abilità di Saggezza: stabilizzare chi sta morendo e riconoscere le malattie."
+      },
+      "nature": {
+        "title": "Natura",
+        "text": "Un'abilità di Intelligenza: conoscere piante, animali, clima e terreni."
+      },
+      "perception": {
+        "title": "Percezione",
+        "text": "Un'abilità di Saggezza: accorgersi delle cose: una porta nascosta, un'imboscata, un rumore."
+      },
+      "performance": {
+        "title": "Intrattenere",
+        "text": "Un'abilità di Carisma: intrattenere un pubblico: musica, danza, recitazione."
+      },
+      "persuasion": {
+        "title": "Persuasione",
+        "text": "Un'abilità di Carisma: convincere qualcuno con tatto e buone ragioni."
+      },
+      "religion": {
+        "title": "Religione",
+        "text": "Un'abilità di Intelligenza: conoscere divinità, riti, simboli sacri e non morti."
+      },
+      "sleight-of-hand": {
+        "title": "Rapidità di Mano",
+        "text": "Un'abilità di Destrezza: borseggiare, nascondere oggetti, giochi di mano."
+      },
+      "stealth": {
+        "title": "Furtività",
+        "text": "Un'abilità di Destrezza: nascondersi e muoversi senza essere visti o sentiti."
+      },
+      "survival": {
+        "title": "Sopravvivenza",
+        "text": "Un'abilità di Saggezza: seguire tracce, cacciare, orientarsi, prevedere il tempo."
+      }
+    },
+    "dialog": {
+      "what": "Cos'è {name}?",
+      "close": "Chiudi",
+      "readMore": "Leggi nel compendio"
+    }
   }
 }

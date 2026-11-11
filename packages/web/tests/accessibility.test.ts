@@ -291,6 +291,28 @@ describe.each(LANGUAGES)("accessibility, in %s", (language) =>
         await useWizardStore().discard();
     });
 
+    it("the creation wizard's details panel and the (i) of a game word (doc 14, second round)", async () =>
+    {
+        await speak(language);
+        await useWizardStore().discard();
+        await useWizardStore().start();
+        useWizardStore().chooseArchetype("srd51.archetype.open-hand-wanderer");
+        const wrapper = await render(WizardPage, { route: "/characters/new?step=class" });
+        for (let i = 0; (i < 50) && !wrapper.find(".wizard-page__detail h2").exists(); i += 1)
+        {
+            await new Promise((done) => setTimeout(done, 10));
+            await flushPromises();
+        }
+        expect(wrapper.find(".wizard-page__detail h2").exists()).toBe(true);
+        await expectAccessible(wrapper);
+
+        (wrapper.find(".wizard-page__detail .term-info").element as HTMLElement).click();
+        await flushPromises();
+        expect(document.querySelector("dialog.sheet-dialog[open]")).not.toBeNull();
+        await expectAccessible(wrapper);
+        await useWizardStore().discard();
+    });
+
     it("the creation wizard's custom background (doc 14)", async () =>
     {
         await speak(language);

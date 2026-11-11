@@ -12,7 +12,7 @@
      * background of the player's own by the SRD's rule. Once one is chosen, the list folds to it and what it asks
      * takes the focus (doc 14).
      */
-    const { wizard, entities, helpLevel, recommended, entry } = useWizardContext();
+    const { wizard, entities, helpLevel, recommended, entry, entryDetail } = useWizardContext();
     const { t } = useI18n();
     const { pending, revision, change, confirm, cancel } = useResetConfirmation();
     const CUSTOM = "custom";
@@ -58,6 +58,7 @@
                     :recommended="recommended('background', entity.id)"
                     :help-level="helpLevel"
                     :entry="entry(entity.id)"
+                    :detail="entryDetail(entity.id, 'background')"
                     @select="pickBackground" />
         <ChoiceCard v-if="showCustom"
                     name="background"

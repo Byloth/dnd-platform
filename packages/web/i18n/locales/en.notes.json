@@ -388,6 +388,13 @@
       "change": "Button under a folded list that shows every option again.",
       "keep": "Button that folds the list again without changing the choice."
     },
+    "detail": {
+      "title": "Name of the wizard's details panel (doc 14, second round).",
+      "empty": "The panel before anything is chosen.",
+      "choose": "Button of the phone's details sheet: choose the option.",
+      "chosen": "The same button, disabled, when the option is already chosen.",
+      "remove": "The same button for a checked option of a multiple choice."
+    },
     "empty": "When the selected packages offer no option for a step.",
     "resume": {
       "heading": "When a draft is found in the browser.",
@@ -1010,5 +1017,262 @@
       "packages": "The text of a README.txt file the site writes into the folder (root or sub-folder); plain text, kept short; folder names stay in English."
     },
     "notice": "The working folder (a folder of the player's computer the site mirrors to, Chrome/Edge only); plain words, no technical terms like \"File System Access\". A one-line notice on the characters page, next to a button to connect again. Parameters: {name}."
+  },
+  "glossary": {
+    "terms": {
+      "ability-score": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "ability-modifier": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "ability-increase": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "proficiency": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "proficiency-bonus": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "expertise": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "skill": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "saving-throw": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "armor-class": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "hit-points": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "hit-dice": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "speed": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "size": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "darkvision": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "languages": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "tool-proficiency": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "armor-proficiency": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "weapon-proficiency": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "spellcasting": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "cantrip": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "spell": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "spell-slot": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "concentration": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "ritual": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "rest": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "advantage": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "resistance": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "feature": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "species": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "subspecies": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "class": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "subclass": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "background": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "feat": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "fighting-style": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "equipment": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "primary-ability": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      }
+    },
+    "abilities": {
+      "str": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "dex": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "con": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "int": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "wis": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "cha": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      }
+    },
+    "skills": {
+      "acrobatics": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "animal-handling": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "arcana": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "athletics": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "deception": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "history": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "insight": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "intimidation": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "investigation": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "medicine": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "nature": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "perception": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "performance": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "persuasion": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "religion": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "sleight-of-hand": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "stealth": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      },
+      "survival": {
+        "title": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer.",
+        "text": "Glossary of the (i) beside a game word (docs/phase-1/14, second round): official term; short, precise, for a newcomer."
+      }
+    },
+    "dialog": {
+      "what": "The (i) dialog; keep {name}.",
+      "close": "The (i) dialog.",
+      "readMore": "The (i) dialog."
+    }
   }
 }
