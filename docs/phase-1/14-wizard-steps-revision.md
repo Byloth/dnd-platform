@@ -161,6 +161,29 @@ Seven humans, two high elves (Legolas, Frieren), two half-elves (Shadowheart, Ge
 
 - The suggestions under each trait already sit in a `<details>` (`StepPersonality.vue`), open for every help level but expert. They become closed for every level, in the style of an accordion: a full-width summary with a chevron.
 
+## Second round (owner, 2026-11-11): the details panel and the (i)
+
+The cards of the first round carried too much (the stats, "Details", the reason, the compendium link) in a third of the screen. Taken by the owner on 2026-11-11:
+
+- **A details panel** shows whatever is selected, or looked at, in full: a species, a class, a background, an idea, a spell, a fighting style. The cards keep the name, one line, at most three stats and the recommendation's badge.
+- **Precise game words everywhere, explained by an (i).** "Darkvision", "Hit Die", "Saving Throws", a spell's or a feature's name: each has an (i) beside it that, on a click or a tap, says what it means and how it is used. The jargon is kept so that a newcomer learns it; the (i) teaches it. For every help level.
+- **On a wide screen** the wizard keeps the dots only (the list of step names leaves), and the panel takes the right side, in view while the list scrolls. Steps without cards (scores, equipment, personality, review) keep one column.
+- **On a phone or a tablet** a tap on a card opens its details over the page, with "Choose" at the bottom: look first, then choose. The keyboard still chooses at once.
+
+### Design
+
+- **Terms.** `components/ui/TermInfo.vue`: a word with its (i), a button named "What is Darkvision?", that opens one shared dialog (`composables/term-info.ts`). A term is a glossary key (`darkvision`, `hit-dice`, `saving-throw`…), an ability (`ability:con`) or a skill (`skill:stealth`) of the glossary, or an entity id: a feature shows its text, a spell, an item or a condition its compendium entry with the link. The glossary is the platform's own short text per term, in English and Italian (`glossary.*` in the interface catalogues), worded with the official names of [../03-glossary.md](../03-glossary.md).
+- **The composer** gives every line and fact its term: `StatBlockLine.term` and `EntryView.facts` as `{ text, term }` (additive to types only).
+- **The panel.** `components/wizard/DetailPanel.vue` reads the selected or looked-at option from the wizard's context: an entry composed by `composeEntry` (species, class, background, spell, item), an idea (pitch, the reasons of its build, its path), or a choice's option (its text and facts). The recommendation's reason moves there ("Why it is recommended").
+- **The phone's sheet** is the same panel in a native `<dialog>`, as the sheet's "Explain this number" is, with "Choose" (or "Remove" for a checked option) and "Close".
+- The expert's single page has no panel: dense cards, the (i) only.
+
+### Tasks (M1.W2)
+
+1. Terms: the glossary in both languages, `TermInfo` and its dialog, the composer's terms on lines and facts.
+2. The panel and the layout: the dots only, two columns on a wide screen, the slimmer cards, what is looked at.
+3. The phone's sheet with "Choose"; the choices' groups (spells, options) in the panel; tests and the accessibility checks.
+
 ## Tasks
 
 1. **Step 0, the recommended deal, the personality accordions** (M1.Wa): the conditional steps' mechanism, its fallback, and the three fixes; tests.
