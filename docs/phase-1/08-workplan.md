@@ -229,6 +229,8 @@ Done: the tasks and tests of [14-wizard-steps-revision.md](14-wizard-steps-revis
 
 The owner's second look at the wizard (2026-11-11): the cards carry too much in too little space. A details panel for whatever is selected, the dots only on a wide screen, a sheet with "Choose" on a phone, and an (i) beside every game word, spell or feature name that says what it means. Plan: [14-wizard-steps-revision.md](14-wizard-steps-revision.md), "Second round".
 
+**M1.W2 done on 2026-11-11**; the "As built" is in [14-wizard-steps-revision.md](14-wizard-steps-revision.md). The browser-driven checks stay with CI.
+
 ### M1.8 — Working directory, accessibility, newcomer test (≈ 3 sessions)
 
 Tasks (from [02-content-and-character-stores.md](02-content-and-character-stores.md), [07-testing-accessibility-performance.md](07-testing-accessibility-performance.md)):
