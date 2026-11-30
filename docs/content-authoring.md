@@ -12,7 +12,7 @@ Short map of the content workflow; the detailed rules are in [tools/import/AUTHO
 | Load | `pnpm test` (base-package test) | The base package loads in the engine with every reference resolved. |
 | Fixtures | `pnpm fixtures` / `pnpm fixtures:coverage` | Golden character fixtures with hand-computed expectations; coverage of the base package by fixtures. |
 
-Homebrew and private packages follow the same layout and the same schemas; they are validated by `dnd validate <dir>` and loaded next to the base package by pinning them in a character's `packages`.
+Homebrew and private packages follow the same layout and the same schemas; how to write one, start to finish, is [custom-packages.md](custom-packages.md).
 
 The format is frozen at `formatVersion: 0`. Changes to the catalogue are recorded as candidates for version 1 in [docs/phase-0/inventory/authoring-review.md](phase-0/inventory/authoring-review.md).
 
