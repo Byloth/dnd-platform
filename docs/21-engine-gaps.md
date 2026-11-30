@@ -172,3 +172,15 @@ Each line: the entity, then what the format or the engine would need.
 - wererat, lycanthropes, vampire: forms need their own senses and languages, and actions and traits need a forms list ('Form Only')
 - shadow: skills need a conditional bonus (Stealth +6 in dim light or darkness)
 - action save: a single save field cannot say which part of the damage it applies to (hit damage or rider damage)
+
+## Package tooling and documents
+
+Found on 2026-11-30 while writing [custom-packages.md](custom-packages.md), by reading the loader, the validator and the engine. These are not rules the format cannot express: they are places where the tooling checks less than the documents say, or where two documents say the same thing.
+
+- Dependency version ranges: `dependencies[].version` is recorded and never compared with the loaded version (packages/loader/src/load/index.ts only checks that the id is loaded). Needs a range check with a diagnostic, or the documents should stop calling it a requirement.
+- An extension with no dependency on a base: [phase-0/02-content-format.md](phase-0/02-content-format.md) requires one (or `ruleset: any`), `checkManifest` (packages/schema/src/validate.ts) does not check it, and nothing reads `ruleset: any`.
+- An entity's `source`: said to name a source of the manifest, validated only as a package id. Needs a check against the `sources` of the loaded packages.
+- `modify` with `op: min` and `op: max`: both raise the value to at least the one given (packages/engine/src/derive/values.ts); nothing lowers a value to a ceiling. 02 calls them clamps. Either a real upper clamp is needed, or one of the two names goes at format v1.
+- Validation noise: one wrong inline effect also reports its parents ("must be string", "must match a schema in anyOf" on the feature). `validateDocument` could keep only the deepest errors of an `anyOf`.
+- One place for the meaning of the format: the schemas carry almost no `description`, so the semantics live in 02 and again in custom-packages.md, and 02 also repeats field lists the schemas own. Proposed: move the meaning into the schemas' descriptions, and leave 02 as the historical specification that points there.
+- custom-packages.md, not yet tried by hand: loading the zip and the bundle on the Packages page, and `tools/import/src/translation-check.ts` on a homebrew translation. The rest of its loop was run on a trial package.
